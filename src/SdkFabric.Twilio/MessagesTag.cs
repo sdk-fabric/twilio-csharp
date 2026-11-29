@@ -59,7 +59,7 @@ public class MessagesTag : TagAbstract {
         throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
     }
     /**
-     * Deletes a Message resource from your account. Pass the Message SID with the `.json` suffix.
+     * Deletes a Message resource from your account.
      */
     public async void Delete(string accountSid, string sid)
     {
@@ -71,7 +71,7 @@ public class MessagesTag : TagAbstract {
 
         List<string> queryStructNames = new();
 
-        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:sid", pathParams), Method.Delete);
+        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:sid.json", pathParams), Method.Delete);
         this.Parser.Query(request, queryParams, queryStructNames);
 
 
@@ -93,7 +93,7 @@ public class MessagesTag : TagAbstract {
         throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
     }
     /**
-     * Fetch a specific Message. Pass the Message SID with the `.json` suffix, e.g. `SMxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a specific Message.
      */
     public async Task<Message> Get(string accountSid, string sid)
     {
@@ -105,7 +105,7 @@ public class MessagesTag : TagAbstract {
 
         List<string> queryStructNames = new();
 
-        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:sid", pathParams), Method.Get);
+        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:sid.json", pathParams), Method.Get);
         this.Parser.Query(request, queryParams, queryStructNames);
 
 
@@ -170,7 +170,7 @@ public class MessagesTag : TagAbstract {
         throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
     }
     /**
-     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Pass the Message SID with the `.json` suffix. Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
+     * Update a Message resource (used to redact Message `body` text and to cancel not-yet-sent messages). Form fields (application/x-www-form-urlencoded): Body (the new body; set to an empty string to redact the text content), Status (`canceled` to cancel a scheduled message).
      */
     public async Task<Message> Update(string accountSid, string sid, System.Collections.Specialized.NameValueCollection payload)
     {
@@ -182,7 +182,7 @@ public class MessagesTag : TagAbstract {
 
         List<string> queryStructNames = new();
 
-        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:sid", pathParams), Method.Post);
+        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:sid.json", pathParams), Method.Post);
         this.Parser.Query(request, queryParams, queryStructNames);
         var postValues = System.Web.HttpUtility.ParseQueryString("");
         postValues.Add(payload);

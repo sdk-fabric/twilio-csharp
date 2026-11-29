@@ -20,7 +20,7 @@ public class MediaTag : TagAbstract {
 
 
     /**
-     * Delete the Media resource. Pass the Media SID with the `.json` suffix.
+     * Delete the Media resource.
      */
     public async void Delete(string accountSid, string messageSid, string sid)
     {
@@ -33,7 +33,7 @@ public class MediaTag : TagAbstract {
 
         List<string> queryStructNames = new();
 
-        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid", pathParams), Method.Delete);
+        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json", pathParams), Method.Delete);
         this.Parser.Query(request, queryParams, queryStructNames);
 
 
@@ -55,7 +55,7 @@ public class MediaTag : TagAbstract {
         throw new UnknownStatusCodeException("The server returned an unknown status code: " + statusCode);
     }
     /**
-     * Fetch a single Media resource associated with a specific Message resource. Pass the Media SID with the `.json` suffix, e.g. `MExxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.json`.
+     * Fetch a single Media resource associated with a specific Message resource.
      */
     public async Task<Media> Get(string accountSid, string messageSid, string sid)
     {
@@ -68,7 +68,7 @@ public class MediaTag : TagAbstract {
 
         List<string> queryStructNames = new();
 
-        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid", pathParams), Method.Get);
+        RestRequest request = new(this.Parser.Url("/Accounts/:accountSid/Messages/:messageSid/Media/:sid.json", pathParams), Method.Get);
         this.Parser.Query(request, queryParams, queryStructNames);
 
 
