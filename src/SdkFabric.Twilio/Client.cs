@@ -3,6 +3,8 @@
  * @see https://sdkgen.app
  */
 
+#nullable enable
+
 
 using System.Collections.Generic;
 using System.Text.Json;

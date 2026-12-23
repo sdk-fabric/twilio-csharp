@@ -3,6 +3,8 @@
  * @see https://sdkgen.app
  */
 
+#nullable enable
+
 
 using System.Collections.Generic;
 using System.Text.Json;
@@ -18,18 +20,17 @@ public class MediaTag : TagAbstract {
     {
     }
 
-
     /**
      * Delete the Media resource.
      */
-    public async void Delete(string accountSid, string messageSid, string sid)
+    public async Task Delete(string accountSid, string messageSid, string sid)
     {
-        Dictionary<string, object> pathParams = new();
+        Dictionary<string, object?> pathParams = new();
         pathParams.Add("accountSid", accountSid);
         pathParams.Add("messageSid", messageSid);
         pathParams.Add("sid", sid);
 
-        Dictionary<string, object> queryParams = new();
+        Dictionary<string, object?> queryParams = new();
 
         List<string> queryStructNames = new();
 
@@ -38,6 +39,11 @@ public class MediaTag : TagAbstract {
 
 
         RestResponse response = await this.HttpClient.ExecuteAsync(request);
+
+        if (response.StatusCode == 0)
+        {
+            throw new ClientException("Could not send the request: " + response.ErrorMessage, response.ErrorException!);
+        }
 
         if (response.IsSuccessful)
         {
@@ -59,12 +65,12 @@ public class MediaTag : TagAbstract {
      */
     public async Task<Media> Get(string accountSid, string messageSid, string sid)
     {
-        Dictionary<string, object> pathParams = new();
+        Dictionary<string, object?> pathParams = new();
         pathParams.Add("accountSid", accountSid);
         pathParams.Add("messageSid", messageSid);
         pathParams.Add("sid", sid);
 
-        Dictionary<string, object> queryParams = new();
+        Dictionary<string, object?> queryParams = new();
 
         List<string> queryStructNames = new();
 
@@ -73,6 +79,11 @@ public class MediaTag : TagAbstract {
 
 
         RestResponse response = await this.HttpClient.ExecuteAsync(request);
+
+        if (response.StatusCode == 0)
+        {
+            throw new ClientException("Could not send the request: " + response.ErrorMessage, response.ErrorException!);
+        }
 
         if (response.IsSuccessful)
         {
@@ -94,13 +105,13 @@ public class MediaTag : TagAbstract {
     /**
      * Read a list of Media resources associated with a specific Message resource.
      */
-    public async Task<MediaCollection> GetAll(string accountSid, string messageSid, string dateCreated, int page, int pageSize, string pageToken)
+    public async Task<MediaCollection> GetAll(string accountSid, string messageSid, string? dateCreated = null, int? page = null, int? pageSize = null, string? pageToken = null)
     {
-        Dictionary<string, object> pathParams = new();
+        Dictionary<string, object?> pathParams = new();
         pathParams.Add("accountSid", accountSid);
         pathParams.Add("messageSid", messageSid);
 
-        Dictionary<string, object> queryParams = new();
+        Dictionary<string, object?> queryParams = new();
         queryParams.Add("DateCreated", dateCreated);
         queryParams.Add("Page", page);
         queryParams.Add("PageSize", pageSize);
@@ -113,6 +124,11 @@ public class MediaTag : TagAbstract {
 
 
         RestResponse response = await this.HttpClient.ExecuteAsync(request);
+
+        if (response.StatusCode == 0)
+        {
+            throw new ClientException("Could not send the request: " + response.ErrorMessage, response.ErrorException!);
+        }
 
         if (response.IsSuccessful)
         {
